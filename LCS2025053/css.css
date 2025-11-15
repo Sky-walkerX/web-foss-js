@@ -1,0 +1,24 @@
+*{
+    box-sizing: border-box; /*used to accomodate the box so if we say height 100px with this css specification then border to border height will be 100px otherwise only the content space will be 100px*/
+    text-transform: capitalize;/*make the first letter capital*/
+    word-break: break-all;/*line change hote hi shabd ko tod do*/
+    text-overflow: ellipsis;/*line me agar aur shabd h to .... show karega*/
+    text-overflow: clip;/*same as last bus .... ki jagah kuch nhi dikhaega*/
+    
+    /*Specificity order in applying style
+    !important(10k)>>> inline(1000)> id(100)> class(10)> element(1)> universal(0)*/
+    
+    width: 45vh;/*vh is for responsive height and vw is for width(kitne percent of w or h)*/
+    height: 2em;/*em jo hona tha usse kitna guna.  &   rem jo (*)root ka hona tha usse kitna guna*/
+    width: 60vmin;/*vmin aur vmax is just like vh and vw unme bus compare kiya jata h for example if you are using a laptop then your vmin = vh and vmax = vw and for phone vice versa*/
+    width: 50%;/*If you put width = 50% then the width will be 50% of the parent.*/
+
+     display: inline; /*make anything inline */
+     display: inline-block;/*make it like a block so that everthing lie in the center*/
+     display: none;/*hata dega box aur uski required space*/
+     visibility: hidden;/*box hat jayega but jagah rahegi*/
+
+     text-shadow: 2px 3px 4px red;
+     /*text-shadow: horizontal offset, vertical offset, blur radius, color*/
+     
+}
