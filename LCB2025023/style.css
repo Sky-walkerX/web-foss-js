@@ -1,0 +1,24 @@
+body{
+    background-color: cyan;
+    
+}    
+    button{
+    left: 30px;
+    background-color: red;
+    color: white;
+    border-radius: 20px;
+    border:2px solid black;
+    width: 120px;
+    height: 55px;
+}
+button:hover{
+    scale: 1.2;
+    background-color: rgb(126, 234, 18);
+}
+button:active{
+    scale: 1.5;
+    background-color: pink;
+}
+#invisible{
+    visibility: hidden;
+}
