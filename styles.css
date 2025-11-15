@@ -1,0 +1,152 @@
+/*{
+    font-family: 'Times New Roman';
+    background-color: lightgray;
+}
+h1 {
+    color: black;}
+button {
+    background-color: blue;
+    color: white;
+    font-size: 16px;
+    text-decoration:  yellow dashed overline;}
+.Cool {
+    width:300px;
+    height: 499px;
+    background-color: lightblue;
+    color: green;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-decoration: blue wavy underline;
+}
+#A1 {
+    color: black;
+    font-family: 'Times New Roman';
+    font-style: bold;
+    text-decoration: darkturquoise wavy underline;
+    text-align: center;
+    text-transform: uppercase;
+}
+#Random{
+    line-height: 10 px;
+}
+#A2 {
+    color: green;
+    /* font-family: 'Comic Sans MS'; */
+    /*font-weight: bold;
+    text-decoration: goldenrod double underline;
+    text-align: left;
+    text-transform: capitalize;
+}
+div {
+    height: 100px;
+    width: 100px;
+    background-color: green;
+    border: 5px solid black;
+    border-radius:50%;
+    text-align: center;
+} */
+
+/* #main {
+    height:800px;
+    width:300px;
+    background-color: black;
+    padding-top: 20px;
+}
+.F {
+    margin: 40px;
+    padding:50px;
+}
+#A {
+    height:100px;
+    width:100px;
+    background-color: red ;
+    border-radius: 50%;
+}
+#B {
+    height:100px;
+    width:100px;
+    background-color: yellow ;
+    border-radius: 50%;
+}
+#C {
+    height:100px;
+    width:100px;
+    background-color: green ;
+    border-radius: 50%;
+} */
+/* {
+    
+    color: white;
+    margin-right: 100px; 
+}
+
+#navigation > input, #navigation > button {
+    margin-right: 0; 
+}
+
+#navigation {
+    height: 60px;
+    background-color: black;
+    
+    
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    padding: 0 100px 0 20px;
+}
+
+
+
+
+
+
+#search-container {
+    display: flex;
+    align-items: center;
+    margin-right: -80px; 
+}
+
+
+#A {
+    font-size: 24px;
+    color: #f08804;
+    text-decoration: none;
+    margin-right: 250px; 
+}
+
+
+#navigation a:not(#A) {
+    text-decoration: none;
+    font-size: 16px;
+    margin-right: 250px; 
+}
+
+
+#B {
+    
+    background-color: #f08804;
+    color: black;
+    height: 35px;
+    border: none;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 0 10px;
+    margin-right: 0; 
+}
+
+#C {
+    height: 33px; 
+    padding: 0 10px;
+    font-size: 14px;
+    color: black; 
+    border: none;
+    width: 250px;
+    margin-right: 0; 
+*/
+
+
+
+
+
+
+
