@@ -1,0 +1,14 @@
+/* In your styles.css file */
+p {
+    color: rgb(196, 62, 183);
+    font-size: 14px;
+    text-align: center;
+}
+body {
+    background-color: rgb(160, 204, 241);
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    padding: 20px;
+   
+    
+}
