@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrogPlay Arena - Family Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4ade80;
+            --primary-dark: #22c55e;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--bg-card) 0%, #2d3a4f 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a4731 0%, #0f172a 50%, #1e3a5f 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🐸 🎮 🏆 ⭐ 🎯';
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.1;
+            animation: float 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes float {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title span {
+            font-size: 2rem;
+        }
+
+        /* Category Tabs */
+        .categories {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background: var(--bg-card);
+            border: none;
+            color: var(--text);
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cat-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(74, 222, 128, 0.2);
+        }
+
+        .game-thumb {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+        }
+
+        .game-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .game-badge.multiplayer {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .game-info {
+            padding: 1.25rem;
+        }
+
+        .game-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .players {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .play-btn {
+            background: var(--primary);
+            color: var(--bg-dark);
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .play-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        /* Game Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--bg-dark);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .close-btn {
+            background: #ef4444;
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .game-container {
+            height: 500px;
+            background: #000;
+            position: relative;
+        }
+
+        .game-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .game-ui {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            right: 1rem;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .score-display {
+            background: rgba(0,0,0,0.7);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .game-controls {
+            padding: 1rem;
+            background: var(--bg-dark);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Frog Jump Game Specific */
+        .frog-game {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #87CEEB 0%, #98FB98 70%, #228B22 100%);
+            overflow: hidden;
+        }
+
+        .lily-pad {
+            position: absolute;
+            width: 80px;
+            height: 30px;
+            background: #228B22;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .frog {
+            position: absolute;
+            font-size: 3rem;
+            transition: all 0.3s ease-out;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .frog:hover {
+            transform: scale(1.1);
+        }
+
+        .water-splash {
+            position: absolute;
+            font-size: 2rem;
+            animation: splash 0.5s forwards;
+        }
+
+        @keyframes splash {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(2); }
+        }
+
+        /* Click Battle Game */
+        .click-battle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100%;
+        }
+
+        .player-side {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.1s;
+            user-select: none;
+        }
+
+        .player-side:active {
+            filter: brightness(1.2);
+        }
+
+        .player-side.p1 {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .player-side.p2 {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .player-score {
+            font-size: 6rem;
+            font-weight: 900;
+        }
+
+        .player-label {
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .battle-progress {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 300px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            position: absolute;
+            bottom: 50%;
+            left: 0;
+            width: 100%;
+            background: var(--primary);
+            transition: height 0.1s;
+        }
+
+        /* Memory Game */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: var(--secondary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .memory-card.flipped {
+            background: var(--primary);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: var(--accent);
+            cursor: default;
+        }
+
+        /* Whack-a-Mole */
+        .whack-game {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 40px;
+            background: #8B4513;
+        }
+
+        .mole-hole {
+            aspect-ratio: 1;
+            background: #3d2314;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mole-hole::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background: #5d3a1a;
+            border-radius: 50%;
+        }
+
+        .mole {
+            position: absolute;
+            transition: transform 0.2s;
+            z-index: 1;
+        }
+
+        .mole.hidden {
+            transform: translateY(100%);
+        }
+
+        /* Snake Game */
+        .snake-canvas {
+            background: #1a1a2e;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Reaction Game */
+        .reaction-game {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .reaction-game.waiting {
+            background: #ef4444;
+        }
+
+        .reaction-game.ready {
+            background: var(--primary);
+        }
+
+        .reaction-game.clicked {
+            background: var(--secondary);
+        }
+
+        /* Puzzle Slider */
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            padding: 20px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .puzzle-tile {
+            aspect-ratio: 1;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.15s;
+        }
+
+        .puzzle-tile.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .puzzle-tile:hover:not(.empty) {
+            transform: scale(0.95);
+        }
+
+        /* Typing Game */
+        .typing-game {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .word-display {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+        }
+
+        .word-display .correct {
+            color: var(--primary);
+        }
+
+        .word-display .incorrect {
+            color: #ef4444;
+        }
+
+        .typing-input {
+            background: var(--bg-dark);
+            border: 3px solid var(--primary);
+            color: var(--text);
+            padding: 1rem 2rem;
+            font-size: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Bubble Pop */
+        .bubble-game {
+            position: relative;
+            height: 100%;
+            background: linear-gradient(180deg, #1e3a5f 0%, #0f172a 100%);
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            animation: rise 4s linear forwards;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        @keyframes rise {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-100px); }
+        }
+
+        /* Color Match */
+        .color-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .color-word {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .color-btn {
+            width: 100px;
+            height: 100px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Math Challenge */
+        .math-game {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .math-problem {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+        }
+
+        .math-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .math-btn {
+            background: var(--secondary);
+            border: none;
+            color: white;
+            padding: 1.5rem 3rem;
+            font-size: 2rem;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .math-btn:hover {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* Simon Says */
+        .simon-game {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 40px;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .simon-btn {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .simon-btn:nth-child(1) { background: #ef4444; }
+        .simon-btn:nth-child(2) { background: #3b82f6; }
+        .simon-btn:nth-child(3) { background: #22c55e; }
+        .simon-btn:nth-child(4) { background: #f59e0b; }
+
+        .simon-btn.active {
+            filter: brightness(1.5);
+            transform: scale(0.95);
+        }
+
+        .simon-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        /* Catch Game */
+        .catch-game {
+            position: relative;
+            height: 100%;
+            background: linear-gradient(180deg, #87CEEB 0%, #90EE90 100%);
+            overflow: hidden;
+        }
+
+        .basket {
+            position: absolute;
+            bottom: 20px;
+            font-size: 4rem;
+            transition: left 0.1s;
+        }
+
+        .falling-item {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            from { transform: translateY(-50px); }
+            to { transform: translateY(calc(100vh + 50px)); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                gap: 1.5rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-container {
+                height: 400px;
+            }
+
+            .player-score {
+                font-size: 4rem;
+            }
+
+            nav {
+                display: none;
+            }
+        }
+
+        /* Custom Alert */
+        .custom-alert-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-alert-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+        .custom-alert-box {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(74, 222, 128, 0.4);
+            animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .custom-alert-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">🐸</span>
+                FrogPlay Arena
+            </a>
+            <nav>
+                <button class="nav-btn active">Games</button>
+                <button class="nav-btn">Leaderboard</button>
+                <button class="nav-btn">About</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>🎮 Family Game Time!</h1>
+        <p>Jump into fun with 12 exciting games. Play solo or battle friends in multiplayer showdowns!</p>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-num">12</div>
+                <div class="stat-label">Games</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">4</div>
+                <div class="stat-label">Multiplayer</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">∞</div>
+                <div class="stat-label">Fun</div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <h2 class="section-title"><span>🎯</span> Choose Your Game</h2>
+        
+        <div class="categories">
+            <button class="cat-btn active" data-cat="all">🎮 All Games</button>
+            <button class="cat-btn" data-cat="multiplayer">👥 Multiplayer</button>
+            <button class="cat-btn" data-cat="action">⚡ Action</button>
+            <button class="cat-btn" data-cat="puzzle">🧩 Puzzle</button>
+            <button class="cat-btn" data-cat="quick">⏱️ Quick Play</button>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+            <!-- Games will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <p>🐸 FrogPlay Arena © 2024 • Family-friendly games for everyone!</p>
+    </footer>
+
+    <!-- Game Modal -->
+    <div class="modal-overlay" id="gameModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">
+                    <span id="modalIcon">🎮</span>
+                    <span id="modalName">Game</span>
+                </div>
+                <button class="close-btn" onclick="closeGame()">×</button>
+            </div>
+            <div class="game-container" id="gameContainer">
+                <!-- Game content loaded here -->
+            </div>
+            <div class="game-controls" id="gameControls">
+                Use arrow keys or click/tap to play
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert -->
+    <div class="custom-alert-overlay" id="customAlertOverlay">
+        <div class="custom-alert-box">
+            <h3 id="customAlertMessage">Alert Message</h3>
+            <button class="play-btn" onclick="closeCustomAlert()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function showCustomAlert(msg) {
+            document.getElementById('customAlertMessage').textContent = msg;
+            document.getElementById('customAlertOverlay').classList.add('active');
+        }
+
+        function closeCustomAlert() {
+            document.getElementById('customAlertOverlay').classList.remove('active');
+        }
+
+        // Game Data
+        const games = [
+            {
+                id: 'frogJump',
+                title: 'Frog Jump Battle',
+                desc: 'Hop across lily pads and knock opponents into the water! First to score wins.',
+                icon: '🐸',
+                bg: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
+                badge: 'MULTIPLAYER',
+                badgeClass: 'multiplayer',
+                players: '2 Players',
+                category: ['multiplayer', 'action']
+            },
+            {
+                id: 'clickBattle',
+                title: 'Click Battle',
+                desc: 'Who can click faster? Race against a friend in this intense tapping showdown!',
+                icon: '👆',
+                bg: 'linear-gradient(135deg, #ef4444 0%, #3b82f6 100%)',
+                badge: 'MULTIPLAYER',
+                badgeClass: 'multiplayer',
+                players: '2 Players',
+                category: ['multiplayer', 'quick']
+            },
+            {
+                id: 'memoryMatch',
+                title: 'Memory Match',
+                desc: 'Flip cards and find matching pairs. Test your memory skills!',
+                icon: '🃏',
+                bg: 'linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)',
+                badge: 'CLASSIC',
+                players: '1 Player',
+                category: ['puzzle']
+            },
+            {
+                id: 'whackMole',
+                title: 'Whack-a-Frog',
+                desc: 'Bonk the frogs as they pop up! How many can you catch?',
+                icon: '🔨',
+                bg: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                badge: 'ACTION',
+                players: '1 Player',
+                category: ['action', 'quick']
+            },
+            {
+                id: 'snakeGame',
+                title: 'Snake Munch',
+                desc: 'Guide the snake to eat food and grow. Don\'t hit the walls!',
+                icon: '🐍',
+                bg: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                badge: 'CLASSIC',
+                players: '1 Player',
+                category: ['action']
+            },
+            {
+                id: 'reactionTest',
+                title: 'Reaction Race',
+                desc: 'Test your reflexes! Click when the screen turns green.',
+                icon: '⚡',
+                bg: 'linear-gradient(135deg, #ef4444 0%, #22c55e 100%)',
+                badge: 'MULTIPLAYER',
+                badgeClass: 'multiplayer',
+                players: '2 Players',
+                category: ['multiplayer', 'quick']
+            },
+            {
+                id: 'puzzleSlider',
+                title: 'Number Puzzle',
+                desc: 'Slide the tiles to arrange numbers in order. A brain teaser!',
+                icon: '🔢',
+                bg: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+                badge: 'PUZZLE',
+                players: '1 Player',
+                category: ['puzzle']
+            },
+            {
+                id: 'typingRace',
+                title: 'Typing Frenzy',
+                desc: 'Type the words as fast as you can! Perfect for keyboard practice.',
+                icon: '⌨️',
+                bg: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
+                badge: 'SKILL',
+                players: '1 Player',
+                category: ['quick']
+            },
+            {
+                id: 'bubblePop',
+                title: 'Bubble Pop',
+                desc: 'Pop rising bubbles before they escape! Bigger bubbles = more points.',
+                icon: '🫧',
+                bg: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
+                badge: 'ACTION',
+                players: '1 Player',
+                category: ['action', 'quick']
+            },
+            {
+                id: 'colorMatch',
+                title: 'Color Confusion',
+                desc: 'Match the COLOR of the word, not what it says. Tricky!',
+                icon: '🎨',
+                bg: 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)',
+                badge: 'BRAIN',
+                players: '1 Player',
+                category: ['puzzle', 'quick']
+            },
+            {
+                id: 'mathChallenge',
+                title: 'Math Blitz',
+                desc: 'Solve math problems quickly! Great for kids and adults.',
+                icon: '🔢',
+                bg: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)',
+                badge: 'EDUCATIONAL',
+                players: '1 Player',
+                category: ['puzzle']
+            },
+            {
+                id: 'simonSays',
+                title: 'Simon Says',
+                desc: 'Remember and repeat the color sequence. How far can you go?',
+                icon: '🔴',
+                bg: 'linear-gradient(135deg, #f43f5e 0%, #e11d48 100%)',
+                badge: 'MEMORY',
+                players: '1 Player',
+                category: ['puzzle']
+            }
+        ];
+
+        // Populate games grid
+        function renderGames(filter = 'all') {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? games 
+                : games.filter(g => g.category.includes(filter));
+            
+            filtered.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.onclick = () => openGame(game);
+                
+                card.innerHTML = `
+                    <div class="game-thumb" style="background: ${game.bg}">
+                        ${game.icon}
+                        <span class="game-badge ${game.badgeClass || ''}">${game.badge}</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">${game.title}</h3>
+                        <p class="game-desc">${game.desc}</p>
+                        <div class="game-meta">
+                            <span class="players">👤 ${game.players}</span>
+                            <button class="play-btn">Play Now</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Category filtering
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderGames(btn.dataset.cat);
+            });
+        });
+
+        // Game state
+        let currentGame = null;
+        let gameInterval = null;
+
+        // Open game modal
+        function openGame(game) {
+            currentGame = game;
+            document.getElementById('modalIcon').textContent = game.icon;
+            document.getElementById('modalName').textContent = game.title;
+            document.getElementById('gameModal').classList.add('active');
+            
+            // Load game
+            loadGame(game.id);
+        }
+
+        // Close game
+        function closeGame() {
+            document.getElementById('gameModal').classList.remove('active');
+            if (gameInterval) {
+                clearInterval(gameInterval);
+                gameInterval = null;
+            }
+            document.getElementById('gameContainer').innerHTML = '';
+        }
+
+        // Load specific game
+        function loadGame(gameId) {
+            const container = document.getElementById('gameContainer');
+            const controls = document.getElementById('gameControls');
+            
+            switch(gameId) {
+                case 'frogJump':
+                    loadFrogJump(container, controls);
+                    break;
+                case 'clickBattle':
+                    loadClickBattle(container, controls);
+                    break;
+                case 'memoryMatch':
+                    loadMemoryMatch(container, controls);
+                    break;
+                case 'whackMole':
+                    loadWhackMole(container, controls);
+                    break;
+                case 'snakeGame':
+                    loadSnake(container, controls);
+                    break;
+                case 'reactionTest':
+                    loadReaction(container, controls);
+                    break;
+                case 'puzzleSlider':
+                    loadPuzzle(container, controls);
+                    break;
+                case 'typingRace':
+                    loadTyping(container, controls);
+                    break;
+                case 'bubblePop':
+                    loadBubble(container, controls);
+                    break;
+                case 'colorMatch':
+                    loadColorMatch(container, controls);
+                    break;
+                case 'mathChallenge':
+                    loadMath(container, controls);
+                    break;
+                case 'simonSays':
+                    loadSimon(container, controls);
+                    break;
+            }
+        }
+
+        // ===== GAME IMPLEMENTATIONS =====
+
+        // 1. Frog Jump Battle
+        function loadFrogJump(container, controls) {
+            controls.textContent = 'P1: A/D keys + W to jump | P2: Arrow keys + Up to jump | Push opponent into water!';
+            
+            let p1 = { x: 150, y: 200, score: 0, vy: 0, onGround: false };
+            let p2 = { x: 650, y: 200, score: 0, vy: 0, onGround: false };
+            const gravity = 0.5;
+            const jumpForce = -12;
+            
+            const pads = [
+                { x: 100, y: 450, w: 120 },
+                { x: 300, y: 400, w: 100 },
+                { x: 500, y: 350, w: 100 },
+                { x: 700, y: 400, w: 120 },
+                { x: 400, y: 300, w: 80 },
+                { x: 200, y: 250, w: 90 },
+                { x: 600, y: 250, w: 90 }
+            ];
+            
+            container.innerHTML = `
+                <div class="frog-game" id="frogArena">
+                    <div class="game-ui">
+                        <div class="score-display" style="color: #ef4444;">P1: <span id="p1Score">0</span></div>
+                        <div class="score-display">First to 5 wins!</div>
+                        <div class="score-display" style="color: #3b82f6;">P2: <span id="p2Score">0</span></div>
+                    </div>
+                    <div class="frog" id="frog1" style="left: ${p1.x}px; top: ${p1.y}px; filter: hue-rotate(-60deg);">🐸</div>
+                    <div class="frog" id="frog2" style="left: ${p2.x}px; top: ${p2.y}px; filter: hue-rotate(180deg);">🐸</div>
+                    ${pads.map(p => `<div class="lily-pad" style="left: ${p.x}px; top: ${p.y}px; width: ${p.w}px;"></div>`).join('')}
+                </div>
+            `;
+            
+            const keys = {};
+            document.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
+            document.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+            
+            function checkPadCollision(player) {
+                for (let pad of pads) {
+                    if (player.x > pad.x - 20 && player.x < pad.x + pad.w &&
+                        player.y > pad.y - 50 && player.y < pad.y + 10 && player.vy >= 0) {
+                        player.y = pad.y - 40;
+                        player.vy = 0;
+                        player.onGround = true;
+                        return true;
+                    }
+                }
+                return false;
+            }
+            
+            function checkCollision() {
+                const dist = Math.abs(p1.x - p2.x);
+                if (dist < 60 && Math.abs(p1.y - p2.y) < 40) {
+                    if (p1.x < p2.x) {
+                        p1.x -= 30;
+                        p2.x += 30;
+                        p1.vy = -5;
+                        p2.vy = -5;
+                    } else {
+                        p1.x += 30;
+                        p2.x -= 30;
+                        p1.vy = -5;
+                        p2.vy = -5;
+                    }
+                }
+            }
+            
+            function respawn(player, x) {
+                player.x = x;
+                player.y = 200;
+                player.vy = 0;
+            }
+            
+            gameInterval = setInterval(() => {
+                // P1 controls
+                if (keys['a']) p1.x -= 5;
+                if (keys['d']) p1.x += 5;
+                if (keys['w'] && p1.onGround) { p1.vy = jumpForce; p1.onGround = false; }
+                
+                // P2 controls
+                if (keys['arrowleft']) p2.x -= 5;
+                if (keys['arrowright']) p2.x += 5;
+                if (keys['arrowup'] && p2.onGround) { p2.vy = jumpForce; p2.onGround = false; }
+                
+                // Physics
+                p1.vy += gravity;
+                p2.vy += gravity;
+                p1.y += p1.vy;
+                p2.y += p2.vy;
+                p1.onGround = false;
+                p2.onGround = false;
+                
+                checkPadCollision(p1);
+                checkPadCollision(p2);
+                checkCollision();
+                
+                // Bounds
+                p1.x = Math.max(20, Math.min(850, p1.x));
+                p2.x = Math.max(20, Math.min(850, p2.x));
+                
+                // Fall in water
+                if (p1.y > 500) { p2.score++; respawn(p1, 150); }
+                if (p2.y > 500) { p1.score++; respawn(p2, 650); }
+                
+                // Update display
+                document.getElementById('frog1').style.left = p1.x + 'px';
+                document.getElementById('frog1').style.top = p1.y + 'px';
+                document.getElementById('frog2').style.left = p2.x + 'px';
+                document.getElementById('frog2').style.top = p2.y + 'px';
+                document.getElementById('p1Score').textContent = p1.score;
+                document.getElementById('p2Score').textContent = p2.score;
+                
+                // Win condition
+                if (p1.score >= 5 || p2.score >= 5) {
+                    clearInterval(gameInterval);
+                    showCustomAlert((p1.score >= 5 ? 'Player 1' : 'Player 2') + ' Wins!');
+                }
+            }, 1000/60);
+        }
+
+        // 2. Click Battle
+        function loadClickBattle(container, controls) {
+            controls.textContent = 'P1: Click/Tap LEFT side | P2: Click/Tap RIGHT side | First to 50 wins!';
+            
+            let p1Score = 0;
+            let p2Score = 0;
+            const goal = 50;
+            
+            container.innerHTML = `
+                <div class="click-battle">
+                    <div class="player-side p1" id="p1Side">
+                        <div class="player-label">PLAYER 1</div>
+                        <div class="player-score" id="p1Click">0</div>
+                        <div>TAP HERE!</div>
+                    </div>
+                    <div class="player-side p2" id="p2Side">
+                        <div class="player-label">PLAYER 2</div>
+                        <div class="player-score" id="p2Click">0</div>
+                        <div>TAP HERE!</div>
+                    </div>
+                    <div class="battle-progress">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('p1Side').addEventListener('click', () => {
+                p1Score++;
+                document.getElementById('p1Click').textContent = p1Score;
+                updateProgress();
+            });
+            
+            document.getElementById('p2Side').addEventListener('click', () => {
+                p2Score++;
+                document.getElementById('p2Click').textContent = p2Score;
+                updateProgress();
+            });
+            
+            function updateProgress() {
+                const diff = ((p1Score - p2Score) / goal) * 150;
+                document.getElementById('progressFill').style.height = Math.abs(diff) + 'px';
+                document.getElementById('progressFill').style.bottom = diff > 0 ? '50%' : 'auto';
+                document.getElementById('progressFill').style.top = diff < 0 ? '50%' : 'auto';
+                document.getElementById('progressFill').style.background = diff > 0 ? '#ef4444' : '#3b82f6';
+                
+                if (p1Score >= goal) {
+                    showCustomAlert('Player 1 Wins! 🎉');
+                    p1Score = p2Score = 0;
+                    document.getElementById('p1Click').textContent = 0;
+                    document.getElementById('p2Click').textContent = 0;
+                }
+                if (p2Score >= goal) {
+                    showCustomAlert('Player 2 Wins! 🎉');
+                    p1Score = p2Score = 0;
+                    document.getElementById('p1Click').textContent = 0;
+                    document.getElementById('p2Click').textContent = 0;
+                }
+            }
+        }
+
+        // 3. Memory Match
+        function loadMemoryMatch(container, controls) {
+            controls.textContent = 'Click cards to flip them. Match all pairs to win!';
+            
+            const emojis = ['🐸', '🦋', '🌸', '🍄', '⭐', '🌙', '🎀', '💎'];
+            let cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+            let flipped = [];
+            let matched = 0;
+            let moves = 0;
+            
+            container.innerHTML = `
+                <div style="padding: 20px; text-align: center;">
+                    <div class="score-display" style="display: inline-block; margin-bottom: 15px;">Moves: <span id="moves">0</span></div>
+                    <div class="memory-game" id="memoryGrid"></div>
+                </div>
+            `;
+            
+            const grid = document.getElementById('memoryGrid');
+            cards.forEach((emoji, i) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = i;
+                card.dataset.emoji = emoji;
+                card.textContent = '?';
+                card.addEventListener('click', () => flipCard(card));
+                grid.appendChild(card);
+            });
+            
+            function flipCard(card) {
+                if (flipped.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+                
+                card.classList.add('flipped');
+                card.textContent = card.dataset.emoji;
+                flipped.push(card);
+                
+                if (flipped.length === 2) {
+                    moves++;
+                    document.getElementById('moves').textContent = moves;
+                    
+                    if (flipped[0].dataset.emoji === flipped[1].dataset.emoji) {
+                        flipped.forEach(c => c.classList.add('matched'));
+                        matched += 2;
+                        flipped = [];
+                        
+                        if (matched === cards.length) {
+                            setTimeout(() => showCustomAlert(`You won in ${moves} moves! 🎉`), 300);
+                        }
+                    } else {
+                        setTimeout(() => {
+                            flipped.forEach(c => {
+                                c.classList.remove('flipped');
+                                c.textContent = '?';
+                            });
+                            flipped = [];
+                        }, 1000);
+                    }
+                }
+            }
+        }
+
+        // 4. Whack-a-Mole (Frog version)
+        function loadWhackMole(container, controls) {
+            controls.textContent = 'Click the frogs when they appear! You have 30 seconds.';
+            
+            let score = 0;
+            let timeLeft = 30;
+            
+            container.innerHTML = `
+                <div class="whack-game">
+                    <div class="game-ui" style="position: absolute; top: 10px; left: 10px; right: 10px;">
+                        <div class="score-display">Score: <span id="whackScore">0</span></div>
+                        <div class="score-display">Time: <span id="whackTime">30</span>s</div>
+                    </div>
+                    ${Array(9).fill().map((_, i) => `
+                        <div class="mole-hole" data-hole="${i}">
+                            <span class="mole hidden" id="mole${i}">🐸</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.querySelectorAll('.mole-hole').forEach(hole => {
+                hole.addEventListener('click', () => {
+                    const mole = hole.querySelector('.mole');
+                    if (!mole.classList.contains('hidden')) {
+                        score += 10;
+                        document.getElementById('whackScore').textContent = score;
+                        mole.classList.add('hidden');
+                    }
+                });
+            });
+            
+            function showMole() {
+                const moles = document.querySelectorAll('.mole');
+                moles.forEach(m => m.classList.add('hidden'));
+                const randomMole = moles[Math.floor(Math.random() * moles.length)];
+                randomMole.classList.remove('hidden');
+            }
+            
+            const moleInterval = setInterval(showMole, 800);
+            
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('whackTime').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(gameInterval);
+                    clearInterval(moleInterval);
+                    showCustomAlert(`Time's up! Score: ${score}`);
+                }
+            }, 1000);
+        }
+
+        // 5. Snake Game
+        function loadSnake(container, controls) {
+            controls.textContent = 'Arrow keys to move. Eat food to grow!';
+            
+            container.innerHTML = '<canvas class="snake-canvas" id="snakeCanvas" width="400" height="400"></canvas>';
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            const gridSize = 20;
+            let snake = [{x: 10, y: 10}];
+            let food = {x: 15, y: 15};
+            let direction = {x: 1, y: 0};
+            let score = 0;
+            
+            document.addEventListener('keydown', e => {
+                switch(e.key) {
+                    case 'ArrowUp': if (direction.y !== 1) direction = {x: 0, y: -1}; break;
+                    case 'ArrowDown': if (direction.y !== -1) direction = {x: 0, y: 1}; break;
+                    case 'ArrowLeft': if (direction.x !== 1) direction = {x: -1, y: 0}; break;
+                    case 'ArrowRight': if (direction.x !== -1) direction = {x: 1, y: 0}; break;
+                }
+            });
+            
+            gameInterval = setInterval(() => {
+                const head = {x: snake[0].x + direction.x, y: snake[0].y + direction.y};
+                
+                // Wall collision
+                if (head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20) {
+                    clearInterval(gameInterval);
+                    showCustomAlert(`Game Over! Score: ${score}`);
+                    return;
+                }
+                
+                // Self collision
+                if (snake.some(s => s.x === head.x && s.y === head.y)) {
+                    clearInterval(gameInterval);
+                    showCustomAlert(`Game Over! Score: ${score}`);
+                    return;
+                }
+                
+                snake.unshift(head);
+                
+                // Food collision
+                if (head.x === food.x && head.y === food.y) {
+                    score += 10;
+                    food = {x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20)};
+                } else {
+                    snake.pop();
+                }
+                
+                // Draw
+                ctx.fillStyle = '#1a1a2e';
+                ctx.fillRect(0, 0, 400, 400);
+                
+                ctx.fillStyle = '#4ade80';
+                snake.forEach(s => ctx.fillRect(s.x * gridSize, s.y * gridSize, gridSize - 2, gridSize - 2));
+                
+                ctx.fillStyle = '#ef4444';
+                ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
+                
+                ctx.fillStyle = 'white';
+                ctx.font = '16px sans-serif';
+                ctx.fillText(`Score: ${score}`, 10, 25);
+            }, 150);
+        }
+
+        // 6. Reaction Test (Multiplayer)
+        function loadReaction(container, controls) {
+            controls.textContent = 'P1: Press A when green | P2: Press L when green | Fastest wins!';
+            
+            let state = 'waiting';
+            let startTime = 0;
+            let p1Time = null;
+            let p2Time = null;
+            
+            container.innerHTML = `
+                <div class="reaction-game waiting" id="reactionArea">
+                    <div style="text-align: center;">
+                        <h2>Wait for GREEN...</h2>
+                        <p>P1: Press A | P2: Press L</p>
+                        <div style="margin-top: 20px;">
+                            <span id="p1Result" style="color: #ef4444; margin-right: 40px;">P1: ---</span>
+                            <span id="p2Result" style="color: #3b82f6;">P2: ---</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const area = document.getElementById('reactionArea');
+            
+            function startRound() {
+                state = 'waiting';
+                p1Time = p2Time = null;
+                area.className = 'reaction-game waiting';
+                area.querySelector('h2').textContent = 'Wait for GREEN...';
+                document.getElementById('p1Result').textContent = 'P1: ---';
+                document.getElementById('p2Result').textContent = 'P2: ---';
+                
+                const delay = 2000 + Math.random() * 3000;
+                setTimeout(() => {
+                    if (state === 'waiting') {
+                        state = 'ready';
+                        area.className = 'reaction-game ready';
+                        area.querySelector('h2').textContent = 'GO! Press now!';
+                        startTime = Date.now();
+                    }
+                }, delay);
+            }
+            
+            document.addEventListener('keydown', e => {
+                if (e.key.toLowerCase() === 'a' && p1Time === null) {
+                    if (state === 'ready') {
+                        p1Time = Date.now() - startTime;
+                        document.getElementById('p1Result').textContent = `P1: ${p1Time}ms`;
+                    } else if (state === 'waiting') {
+                        document.getElementById('p1Result').textContent = 'P1: Too early!';
+                        p1Time = 9999;
+                    }
+                    checkWinner();
+                }
+                if (e.key.toLowerCase() === 'l' && p2Time === null) {
+                    if (state === 'ready') {
+                        p2Time = Date.now() - startTime;
+                        document.getElementById('p2Result').textContent = `P2: ${p2Time}ms`;
+                    } else if (state === 'waiting') {
+                        document.getElementById('p2Result').textContent = 'P2: Too early!';
+                        p2Time = 9999;
+                    }
+                    checkWinner();
+                }
+            });
+            
+            function checkWinner() {
+                if (p1Time !== null && p2Time !== null) {
+                    state = 'done';
+                    area.className = 'reaction-game clicked';
+                    if (p1Time < p2Time) {
+                        area.querySelector('h2').textContent = 'Player 1 Wins!';
+                    } else if (p2Time < p1Time) {
+                        area.querySelector('h2').textContent = 'Player 2 Wins!';
+                    } else {
+                        area.querySelector('h2').textContent = 'Tie!';
+                    }
+                    setTimeout(startRound, 2000);
+                }
+            }
+            
+            startRound();
+        }
+
+        // 7. Puzzle Slider
+        function loadPuzzle(container, controls) {
+            controls.textContent = 'Click tiles adjacent to the empty space to move them. Arrange 1-8 in order!';
+            
+            let tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+            let moves = 0;
+            
+            // Shuffle
+            for (let i = 0; i < 100; i++) {
+                const emptyIdx = tiles.indexOf(0);
+                const neighbors = [];
+                if (emptyIdx > 2) neighbors.push(emptyIdx - 3);
+                if (emptyIdx < 6) neighbors.push(emptyIdx + 3);
+                if (emptyIdx % 3 > 0) neighbors.push(emptyIdx - 1);
+                if (emptyIdx % 3 < 2) neighbors.push(emptyIdx + 1);
+                const swap = neighbors[Math.floor(Math.random() * neighbors.length)];
+                [tiles[emptyIdx], tiles[swap]] = [tiles[swap], tiles[emptyIdx]];
+            }
+            
+            function render() {
+                const grid = document.getElementById('puzzleGrid');
+                grid.innerHTML = '';
+                tiles.forEach((num, i) => {
+                    const tile = document.createElement('div');
+                    tile.className = 'puzzle-tile' + (num === 0 ? ' empty' : '');
+                    tile.textContent = num || '';
+                    tile.addEventListener('click', () => moveTile(i));
+                    grid.appendChild(tile);
+                });
+            }
+            
+            function moveTile(idx) {
+                const emptyIdx = tiles.indexOf(0);
+                const validMoves = [];
+                if (emptyIdx > 2) validMoves.push(emptyIdx - 3);
+                if (emptyIdx < 6) validMoves.push(emptyIdx + 3);
+                if (emptyIdx % 3 > 0) validMoves.push(emptyIdx - 1);
+                if (emptyIdx % 3 < 2) validMoves.push(emptyIdx + 1);
+                
+                if (validMoves.includes(idx)) {
+                    [tiles[emptyIdx], tiles[idx]] = [tiles[idx], tiles[emptyIdx]];
+                    moves++;
+                    document.getElementById('puzzleMoves').textContent = moves;
+                    render();
+                    
+                    if (tiles.join('') === '123456780') {
+                        setTimeout(() => showCustomAlert(`Solved in ${moves} moves! 🎉`), 100);
+                    }
+                }
+            }
+            
+            container.innerHTML = `
+                <div style="padding: 20px; text-align: center;">
+                    <div class="score-display" style="display: inline-block; margin-bottom: 15px;">Moves: <span id="puzzleMoves">0</span></div>
+                    <div class="puzzle-grid" id="puzzleGrid"></div>
+                </div>
+            `;
+            
+            render();
+        }
+
+        // 8. Typing Race
+        function loadTyping(container, controls) {
+            controls.textContent = 'Type the word as fast as you can!';
+            
+            const words = ['frog', 'jump', 'lily', 'pond', 'green', 'splash', 'hop', 'water', 'nature', 'family', 'happy', 'play', 'fun', 'game', 'smile'];
+            let currentWord = '';
+            let score = 0;
+            let timeLeft = 30;
+            
+            function newWord() {
+                currentWord = words[Math.floor(Math.random() * words.length)];
+                document.getElementById('wordDisplay').textContent = currentWord;
+                document.getElementById('typingInput').value = '';
+            }
+            
+            container.innerHTML = `
+                <div class="typing-game">
+                    <div class="game-ui" style="position: static; margin-bottom: 20px;">
+                        <div class="score-display" style="display: inline-block; margin-right: 20px;">Score: <span id="typeScore">0</span></div>
+                        <div class="score-display" style="display: inline-block;">Time: <span id="typeTime">30</span>s</div>
+                    </div>
+                    <div class="word-display" id="wordDisplay"></div>
+                    <input type="text" class="typing-input" id="typingInput" placeholder="Type here..." autocomplete="off">
+                </div>
+            `;
+            
+            const input = document.getElementById('typingInput');
+            input.focus();
+            
+            input.addEventListener('input', () => {
+                if (input.value.toLowerCase() === currentWord) {
+                    score += 10;
+                    document.getElementById('typeScore').textContent = score;
+                    newWord();
+                }
+            });
+            
+            newWord();
+            
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('typeTime').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(gameInterval);
+                    showCustomAlert(`Time's up! Score: ${score}`);
+                }
+            }, 1000);
+        }
+
+        // 9. Bubble Pop
+        function loadBubble(container, controls) {
+            controls.textContent = 'Click bubbles to pop them! Bigger bubbles = more points. 30 seconds!';
+            
+            let score = 0;
+            let timeLeft = 30;
+            
+            container.innerHTML = `
+                <div class="bubble-game" id="bubbleArea">
+                    <div class="game-ui">
+                        <div class="score-display">Score: <span id="bubbleScore">0</span></div>
+                        <div class="score-display">Time: <span id="bubbleTime">30</span>s</div>
+                    </div>
+                </div>
+            `;
+            
+            const area = document.getElementById('bubbleArea');
+            const colors = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#ec4899', '#8b5cf6'];
+            
+            function spawnBubble() {
+                const size = 30 + Math.random() * 50;
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * (area.offsetWidth - size) + 'px';
+                bubble.style.background = colors[Math.floor(Math.random() * colors.length)];
+                bubble.style.animationDuration = (3 + Math.random() * 2) + 's';
+                
+                const points = Math.round(size / 10);
+                bubble.textContent = points;
+                bubble.style.color = 'white';
+                bubble.style.fontSize = (size / 3) + 'px';
+                
+                bubble.addEventListener('click', () => {
+                    score += points;
+                    document.getElementById('bubbleScore').textContent = score;
+                    bubble.remove();
+                });
+                
+                bubble.addEventListener('animationend', () => bubble.remove());
+                area.appendChild(bubble);
+            }
+            
+            const bubbleInterval = setInterval(spawnBubble, 500);
+            
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('bubbleTime').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(gameInterval);
+                    clearInterval(bubbleInterval);
+                    showCustomAlert(`Time's up! Score: ${score}`);
+                }
+            }, 1000);
+        }
+
+        // 10. Color Match
+        function loadColorMatch(container, controls) {
+            controls.textContent = 'Click the COLOR of the word, not what it says!';
+            
+            const colorData = [
+                { name: 'RED', color: '#ef4444' },
+                { name: 'BLUE', color: '#3b82f6' },
+                { name: 'GREEN', color: '#22c55e' },
+                { name: 'YELLOW', color: '#eab308' }
+            ];
+            
+            let score = 0;
+            let timeLeft = 30;
+            let currentColor = null;
+            
+            function newRound() {
+                const wordColor = colorData[Math.floor(Math.random() * colorData.length)];
+                const displayColor = colorData[Math.floor(Math.random() * colorData.length)];
+                currentColor = displayColor.name;
+                
+                document.getElementById('colorWord').textContent = wordColor.name;
+                document.getElementById('colorWord').style.color = displayColor.color;
+            }
+            
+            container.innerHTML = `
+                <div class="color-game">
+                    <div class="game-ui" style="position: static; margin-bottom: 20px;">
+                        <div class="score-display" style="display: inline-block; margin-right: 20px;">Score: <span id="colorScore">0</span></div>
+                        <div class="score-display" style="display: inline-block;">Time: <span id="colorTime">30</span>s</div>
+                    </div>
+                    <div class="color-word" id="colorWord">RED</div>
+                    <div class="color-options" id="colorOptions"></div>
+                </div>
+            `;
+            
+            const options = document.getElementById('colorOptions');
+            colorData.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'color-btn';
+                btn.style.background = c.color;
+                btn.textContent = c.name;
+                btn.addEventListener('click', () => {
+                    if (c.name === currentColor) {
+                        score += 10;
+                    } else {
+                        score = Math.max(0, score - 5);
+                    }
+                    document.getElementById('colorScore').textContent = score;
+                    newRound();
+                });
+                options.appendChild(btn);
+            });
+            
+            newRound();
+            
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('colorTime').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(gameInterval);
+                    showCustomAlert(`Time's up! Score: ${score}`);
+                }
+            }, 1000);
+        }
+
+        // 11. Math Challenge
+        function loadMath(container, controls) {
+            controls.textContent = 'Solve math problems! Click the correct answer.';
+            
+            let score = 0;
+            let timeLeft = 30;
+            let answer = 0;
+            
+            function newProblem() {
+                const a = Math.floor(Math.random() * 20) + 1;
+                const b = Math.floor(Math.random() * 20) + 1;
+                const ops = ['+', '-', '×'];
+                const op = ops[Math.floor(Math.random() * ops.length)];
+                
+                switch(op) {
+                    case '+': answer = a + b; break;
+                    case '-': answer = a - b; break;
+                    case '×': answer = a * b; break;
+                }
+                
+                document.getElementById('mathProblem').textContent = `${a} ${op} ${b} = ?`;
+                
+                const options = [answer];
+                while (options.length < 4) {
+                    const wrong = answer + Math.floor(Math.random() * 20) - 10;
+                    if (!options.includes(wrong) && wrong !== answer) {
+                        options.push(wrong);
+                    }
+                }
+                options.sort(() => Math.random() - 0.5);
+                
+                const btns = document.querySelectorAll('.math-btn');
+                btns.forEach((btn, i) => {
+                    btn.textContent = options[i];
+                    btn.onclick = () => checkAnswer(options[i]);
+                });
+            }
+            
+            function checkAnswer(selected) {
+                if (selected === answer) {
+                    score += 10;
+                } else {
+                    score = Math.max(0, score - 5);
+                }
+                document.getElementById('mathScore').textContent = score;
+                newProblem();
+            }
+            
+            container.innerHTML = `
+                <div class="math-game">
+                    <div class="game-ui" style="position: static; margin-bottom: 20px;">
+                        <div class="score-display" style="display: inline-block; margin-right: 20px;">Score: <span id="mathScore">0</span></div>
+                        <div class="score-display" style="display: inline-block;">Time: <span id="mathTime">30</span>s</div>
+                    </div>
+                    <div class="math-problem" id="mathProblem">5 + 3 = ?</div>
+                    <div class="math-options">
+                        <button class="math-btn">8</button>
+                        <button class="math-btn">6</button>
+                        <button class="math-btn">10</button>
+                        <button class="math-btn">7</button>
+                    </div>
+                </div>
+            `;
+            
+            newProblem();
+            
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('mathTime').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(gameInterval);
+                    showCustomAlert(`Time's up! Score: ${score}`);
+                }
+            }, 1000);
+        }
+
+        // 12. Simon Says
+        function loadSimon(container, controls) {
+            controls.textContent = 'Watch the pattern, then repeat it! Click the colored buttons in order.';
+            
+            const colors = ['red', 'blue', 'green', 'yellow'];
+            let sequence = [];
+            let playerIndex = 0;
+            let isPlaying = false;
+            let score = 0;
+            
+            container.innerHTML = `
+                <div style="padding: 20px; text-align: center;">
+                    <div class="score-display" style="display: inline-block; margin-bottom: 15px;">Level: <span id="simonLevel">1</span></div>
+                    <div class="simon-game" id="simonGrid">
+                        <button class="simon-btn" data-color="red"></button>
+                        <button class="simon-btn" data-color="blue"></button>
+                        <button class="simon-btn" data-color="green"></button>
+                        <button class="simon-btn" data-color="yellow"></button>
+                    </div>
+                    <button id="simonStart" style="margin-top: 20px; padding: 10px 30px; font-size: 1.2rem; cursor: pointer;">Start</button>
+                </div>
+            `;
+            
+            const btns = document.querySelectorAll('.simon-btn');
+            
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!isPlaying) return;
+                    
+                    const color = btn.dataset.color;
+                    flashButton(btn);
+                    
+                    if (color === sequence[playerIndex]) {
+                        playerIndex++;
+                        if (playerIndex === sequence.length) {
+                            score++;
+                            document.getElementById('simonLevel').textContent = score + 1;
+                            setTimeout(nextRound, 1000);
+                        }
+                    } else {
+                        showCustomAlert(`Game Over! You reached level ${score + 1}`);
+                        sequence = [];
+                        score = 0;
+                        document.getElementById('simonLevel').textContent = 1;
+                        isPlaying = false;
+                    }
+                });
+            });
+            
+            function flashButton(btn) {
+                btn.classList.add('active');
+                setTimeout(() => btn.classList.remove('active'), 300);
+            }
+            
+            function playSequence() {
+                isPlaying = false;
+                btns.forEach(b => b.disabled = true);
+                
+                sequence.forEach((color, i) => {
+                    setTimeout(() => {
+                        const btn = document.querySelector(`[data-color="${color}"]`);
+                        flashButton(btn);
+                    }, i * 600);
+                });
+                
+                setTimeout(() => {
+                    isPlaying = true;
+                    playerIndex = 0;
+                    btns.forEach(b => b.disabled = false);
+                }, sequence.length * 600 + 500);
+            }
+            
+            function nextRound() {
+                sequence.push(colors[Math.floor(Math.random() * 4)]);
+                playSequence();
+            }
+            
+            document.getElementById('simonStart').addEventListener('click', () => {
+                sequence = [];
+                score = 0;
+                document.getElementById('simonLevel').textContent = 1;
+                nextRound();
+            });
+        }
+
+        // Initialize
+        renderGames();
+
+        // Close modal on escape
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeGame();
+        });
+
+        // Close modal on overlay click
+        document.getElementById('gameModal').addEventListener('click', e => {
+            if (e.target.id === 'gameModal') closeGame();
+        });
+    </script>
+</body>
+</html>
